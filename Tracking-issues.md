@@ -80,6 +80,17 @@ If the cause of the bug is:
 
 [unknown]: https://github.com/dart-lang/dart_style/issues?utf8=%E2%9C%93&q=is%3Aopen+is%3Aissue+label%3Aunknown
 
+#### Impact
+
+If the code affected by the bug is:
+
+* [**rare**][rare], most code and by extension most users will not be affected by fixing it. This means it usually applies to uncommon code constructs or only comes into play when a number of language features interact.
+* [**common**][common], a change can effect a large number of users and a large fraction of code, for better or worse.
+
+[rare]: https://github.com/dart-lang/dart_style/issues?utf8=%E2%9C%93&q=is%3Aopen+is%3Aissue+label%3Arare
+
+[common]: https://github.com/dart-lang/dart_style/issues?utf8=%E2%9C%93&q=is%3Aopen+is%3Aissue+label%3Acommon
+
 ## How bugs are closed
 
 Any bug may be closed and labeled [**as designed**][as designed]. This means formatter is doing what we want it to. The API is behaving correctly and the output is deliberate and desired. You may push back and say that our chosen style is wrong here, and sometimes we can change it. In most cases though, the current output is good enough that it's hard to come up with a big enough improvement to warrant disrupting existing code and users.
