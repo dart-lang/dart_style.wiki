@@ -1,5 +1,7 @@
 The state of what's going on in the world of dart_style is tracked using [issues][].
 
+Whenever possible, file issues here on GitHub and not on an internal bug tracker. Fewer inboxes makes it easier to avoid losing track of things. If you need, you can sanitize example code by replacing identifiers with equally-long fake ones.
+
 [issues]: https://github.com/dart-lang/dart_style/issues
 
 ## Reporting an issue
