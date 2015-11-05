@@ -1,3 +1,7 @@
+The state of what's going on in the world of dart_style is tracked using [issues][].
+
+[issues]: https://github.com/dart-lang/dart_style/issues
+
 ## Reporting an issue
 
 If the formatter is crashing, please file an issue with the input that causes it to crash and a stack trace if you have one. (It should print a stack trace on failure.)
