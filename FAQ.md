@@ -4,18 +4,18 @@
 The formatter has a few goals, in order of descending priority:
 
 1.  **Produce consistently formatted code.** Consistent style improves
-    readability because you aren't distracted by variance in style between
+    readability because you aren't distracted by differences in style between
     different parts of a program. It makes it easier to contribute to others'
     code because their style will already be familiar to you.
 
 2.  **End debates about style issues in code reviews.** This consumes an
     astonishingly large quantity of very valuable engineering energy. Style
     debates are time-consuming, upset people, and rarely change anyone's mind.
-    They make code reviews take longer and be more acromonious.
+    They make code reviews take longer and be more acrimonious.
 
 3.  **Free users from having to think about and apply formatting.** When
     writing code, you don't have to try to figure out the best way to split a
-    line and then pain-stakingly add in the line breaks. When you do a global
+    line and then painstakingly add in the line breaks. When you do a global
     refactor that changes the length of some identifier, you don't have to go
     back and rewrap all of the lines. When you're in the zone, you can just
     pump out code and let the formatter tidy it up for you as you go.
@@ -61,12 +61,16 @@ to file an [issue][].
 
 [issue]: https://github.com/dart-lang/dart_style/issues
 
-Now that the formatter is fairly mature, it's more likely that the output is
-deliberate. If your bug gets closed as "as designed", try not to be too sad.
-Even if the formatter doesn't follow your personal preferences, what it *does*
-do is spare you the effort of hand-formatting, and ensure your code is
-*consistently* formatted. I hope you'll appreciate the real value in both of
-those.
+Now that the formatter is pretty mature, it's more likely that the output is
+deliberate. If you still aren't happy with what it did to your code, the
+easiest thing you can do is tweak what you send it. While the formatter
+tries to make *all* code look great, there are trade-offs in some of the
+rules. In those cases, it leans towards making more common idioms look better.
+
+If your code ends up looking bad, your code may be off the beaten path.
+Usually hoisting an expression up to a local variable or taking a big lambda
+out and making it a named function is all that's need to get back to a happy
+place.
 
 ## How stable is it?
 
