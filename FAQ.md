@@ -1,7 +1,7 @@
 
 ## Why have a formatter?
 
-The has a few goals, in order of descending priority:
+The formatter has a few goals, in order of descending priority:
 
 1.  **Produce consistently formatted code.** Consistent style improves
     readability because you aren't distracted by variance in style between
