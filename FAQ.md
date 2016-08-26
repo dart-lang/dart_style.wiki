@@ -72,6 +72,16 @@ Usually hoisting an expression up to a local variable or taking a big lambda
 out and making it a named function is all that's need to get back to a happy
 place.
 
+## Why can't I configure it?
+
+The formatter supports very few tweakable settings, by design. If you look up at the list of priorities above, you'll see configurability goes directly against the first two priorities, and halfway against the third (you have to think about it, but not apply it).
+
+This may be surprising, but the goal of dartfmt is not to automatically make your code look the way *you like*. It's to make everyone's Dart code look *the same*. The primary goal of dartfmt is to improve the quality of the Dart ecosystem. That transitively improves the live's of each Dart developer as well—you get more code to reuse, more consistent code, it's easier to read and contribute to each other's code, etc. But it does that at the expense of individual preference.
+
+It requires you to buy in to the idea that a consistent ecosystem is more valuable than anyone's individual formatting preferences. Or, another way to say that is that no one's individual formatting style is measurably better enough than what dartfmt produces to compensate for the costs of inconsistency and having to argue over what your team's house style should be.
+
+If you don't buy that, that's OK. It just means dartfmt probably isn't the right tool for you.
+
 ## How stable is it?
 
 You can rely on the formatter to not break your code or change its semantics.
