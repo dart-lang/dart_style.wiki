@@ -296,3 +296,13 @@ We probably could come up with reasonable behavior for most of these, but the
 heuristics get increasingly hairy and likely to not work. That's not the kind
 of program you want modifying all of your code right before you
 commit it.
+
+## Why did the formatter only format some of my code?
+
+The algorithm the formatter uses to choose where to insert line breaks globally optimizes the entire statement. It has smart heuristics so that it can do this quickly for almost all code, but the worst-case behavior is exponential in the length of the statement. In order to avoid locking up the entire formatter for who knows how long, it has a sanity check where it will only try a maximum number of solutions before it gives up and picks the best it found so far.
+
+If you see output where the beginning of a statement was formatted and then the rest runs onto one giant long line, you probably hit this limit. It typically involves a long chain of cascade expressions, each of which is complex and often contains nested collections or function literals.
+
+In most cases, the code in question packs so much into one statement that it's also hard for a *human* to read. Splitting it into multiple shorter statements typically makes it easier on the formatter and easier on the human reader, so that's a good workaround.
+
+Still, the formatter's job is to do the best it can with whatever code you give it. I haven't had time to work on it, but I'd like to see if it's possible to improve the heuristics so that it doesn't get stuck in these cases. [This][https://github.com/dart-lang/dart_style/issues/573] is the relevant tracking issue. If you run into this bug on your own code, it would help me if you could add a comment there containing the full statement for the code it failed to format.
