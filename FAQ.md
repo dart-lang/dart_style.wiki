@@ -1,4 +1,3 @@
-
 ## Why have a formatter?
 
 The formatter has a few goals, in order of descending priority:
@@ -87,13 +86,16 @@ If you don't buy that, that's OK. It just means dartfmt probably isn't the right
 You can rely on the formatter to not break your code or change its semantics.
 If it does do so, this is a critical bug and we'll fix it quickly.
 
-The formatter is in wide use, so changes that affect the way a significant
-fraction of code is formatted are very unlikely.
+The formatter is used every day inside Google on millions of lines of Dart code.
+This means both that it is very heavily vetted and also that it doesn't change
+very often—we don't want to cause unnecessary churn to all of that code without
+good reason.
 
 The rules the formatter uses to determine the "best" way to split a line may
-change over time, mostly in complex cases. We don't promise that code produced by the formatter today
-will be identical to the same code run through a later version of the formatter.
-We do hope that you'll like the output of the later version more.
+change over time, mostly in complex cases. We don't promise that code produced
+by the formatter today will be identical to the same code run through a later
+version of the formatter. We do hope that you'll like the output of the later
+version more.
 
 ## How does it work?
 
@@ -267,35 +269,44 @@ original newlines. So, if you have a collection that you have carefully split
 into lines, add at least one line comment somewhere inside it to get it to
 preserve all of the newlines in it.
 
-## Why doesn't the formatter add curlies or otherwise clean up code?
+## Why does the formatter only touch whitespace by default?
 
-The formatter has a simple, restricted charter: it rewrites *only the
-non-semantic whitespace of your program.* It makes absolutely no other changes
-to your code. This makes it more reliable to run the formatter automatically in things like
-presubmit scripts where a human does not vet the output.
+Initially, the formatter had a simple, restricted charter: rewrite *only the
+non-semantic whitespace of your program.* Make absolutely no other changes to
+your code. This makes it more reliable to run the formatter automatically in
+things like presubmit scripts where a human does not vet the output.
 
-Making non-whitespace changes like reordering or adding or removing curly
-braces has a lot of very ugly failure cases.
+This is still the default mode that dartfmt runs in because it is the safest and
+least intrusive. With the addition of `--fix` (and the associated specific flags
+for each fix), dartfmt can make some non-whitespace changes to modernize your
+code like removing the now-unneeded `new` keyword.
+
+We will likely expand this to include other fixes, but many fixes are more
+challenging than they appear:
 
 * If we add curlies to the body of an `if` that doesn't fit on one line, do we
-  *remove* them if it *does* fit? What if the user prefers using curly braces on all
-  `if`s? If we don't remove them, then it means the formatter's behavior isn't
-  reversible. If make the `if` condition longer, then reformat, it may add
+  *remove* them if it *does* fit? What if the user prefers using curly braces on
+  all `if`s? If we don't remove them, then it means the formatter's behavior
+  isn't reversible. If make the `if` condition longer, then reformat, it may add
   curlies. Then you change it back to the original condition but it doesn't
   remove them, so you aren't back where you started.
 
 * If we alphabetize your imports, what happens to comments in the middle of
   them? What if it appears to be a commented out import? Do we sort it?
 
+* If we change the delimiter characters of your strings, what rules do we use
+  to choose between `'` and `"`? Minimum number of escapes needed? Based on the
+  contents of the string?
+
 * If we split long string literals so that they fit in the line length, do we
   *unsplit* adjacent ones that *would* fit? What kind of string literal do we use
   when we split or unsplit? How do we handle escaped quotation marks that are
   affected by that choice? Are all of the things we might do here reversible?
 
-We probably could come up with reasonable behavior for most of these, but the
-heuristics get increasingly hairy and likely to not work. That's not the kind
-of program you want modifying all of your code right before you
-commit it.
+These kinds of questions mean many changes should have a human validate the
+result. That's a good fit for implementing those as quick fixes in an IDE and
+makes them less appropriate for dartfmt. For the latter, users expect to be able
+to run it over a large volume of the code and not manually review the output.
 
 ## Why did the formatter only format some of my code?
 
