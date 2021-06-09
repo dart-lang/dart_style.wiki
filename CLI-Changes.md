@@ -43,11 +43,12 @@ This reformats and overwrites everything in `some_dir` and `a_file.dart`.
 #### Show which files need formatting:
 
 ```sh
-$ dart format --dry-run --set-exit-if-changed some_dir
+$ dart format --output=none --set-exit-if-changed some_dir
 ```
 
 This prints the names of all files in `some_dir` whose formatting would change,
-but doesn't actually modify any files.
+but doesn't actually modify any files. The `--output=none` (or just `-o none`)
+is equivalent to the old `--dry-run` flag.
 
 The `--set-exit-if-changed` flag also tells the formatter to exit with a
 non-zero exit code if there are files that need formatting. This can be useful
