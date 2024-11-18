@@ -28,7 +28,7 @@ The formatter has a few goals, in order of descending priority:
 
     In several cases, the formatter has pointed out bugs where the existing
     indentation was misleading and didn't represent what the code actually did.
-    For example, automated formatted would have helped make Apple's
+    For example, automated formatting would have helped make Apple's
     ["gotofail"][gotofail] security bug easier to notice:
 
     ```c
@@ -68,7 +68,7 @@ rules. In those cases, it leans towards making more common idioms look better.
 
 If your code ends up looking bad, your code may be off the beaten path. Usually
 hoisting an expression up to a local variable or taking a big function
-expression out and making it a named function is all that's need to get back to
+expression out and making it a named function is all that's needed to get back to
 a happy place.
 
 ## How do I configure the page width?
@@ -130,7 +130,7 @@ it, but not apply it).
 This may be surprising, but the goal of `dart format` is not to automatically
 make your code look the way *you like*. It's to make everyone's Dart code look
 *the same*. The primary goal of `dart format` is to improve the quality of the
-Dart ecosystem. That transitively improves the live's of each Dart developer as
+Dart ecosystem. That transitively improves the lives of each Dart developer as
 well—you get more code to reuse, more consistent code, it's easier to read and
 contribute to each other's code, etc.
 
@@ -206,7 +206,7 @@ of language version.
 ## How stable is it?
 
 You can rely on the formatter to not break your code or change its semantics. If
-it does do so, this is a critical bug and we'll fix it quickly. The formatter
+it does, this is a critical bug and we'll fix it quickly. The formatter
 also has internal sanity checks to validate that its output doesn't corrupt the
 code. The formatter is used every day inside and outside of Google on millions
 of lines of Dart code. Most users have their IDE set to format every time they
@@ -256,7 +256,7 @@ file may have multiple regions, but they can't overlap or nest. If you want to
 opt the rest of a file out, you can use a single `// dart format off` comment
 without a closing one at the end.
 
-Disabling formatting can be useful for highly structured data where custom
+Disabling formatting can be useful for highly structured data where a custom
 layout can help a reader understand the data, like large lists of numbers. But,
 in general, we recommend you use this feature sparingly. When you opt code out
 of automated formatting, you are opting back *in* to all of the headaches that
@@ -319,7 +319,7 @@ long string literal in half.
 
 If that doesn't help, file an issue with the code in question and it may be
 possible to tweak the rules. Otherwise, accept that the formatter is doing the
-best it can with it's very limited understanding of your code.
+best it can with its very limited understanding of your code.
 
 ## Why does the formatter mess up my collection literals?
 
@@ -436,7 +436,7 @@ format it. Some examples:
   behavior isn't reversible. Say you make an `if` condition longer and format,
   it may add curlies. Then you change it back to the original shorter condition.
   If the formatter doesn't remove curly braces, you aren't back where you
-  started even the code changes *you* made are.
+  started even before the code changes *you* made are.
 
 * If we split long string literals so that they fit in the line length, do we
   *unsplit* adjacent ones that *would* fit? What kind of string literal do we
