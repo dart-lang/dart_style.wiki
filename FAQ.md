@@ -75,11 +75,11 @@ a happy place.
 
 Line wrapping is one of the most important and most challenging things the
 formatter does. By default, it will try to keep every line of code 80 characters
-long or shorter. We've found this to be a good width uses screen space well,
-plays nice with side-by-side diff tools, and avoids long difficult to read
-lines.
+long or shorter. We've found this to be a good width that uses screen space
+well, plays nice with side-by-side diff tools, and avoids long and difficult to
+read lines.
 
-However, some users strongly prefer different page sizes. You can configure
+However, some users strongly prefer different page widths. You can configure
 this using an [`analysis_options.yaml` file][analysis options]. In that file,
 add a top-level section like:
 
@@ -90,26 +90,26 @@ formatter:
 
 [analysis options]: https://dart.dev/tools/analysis
 
-When you run `dart format`, it will look for an `analysis_options.yaml` file
-in the directory where each formatted file is found. If not found there, it
-will walk parent directories until it finds one. This way, you can set the
-page width for an entire collection of files with a single options file.
-Typically, you have a single `analysis_options.yaml` file in the root directory
-of your pub package and it applies to everything in that package.
+When you run `dart format`, it looks for an `analysis_options.yaml` file in the
+directory where each formatted file is found. If not found there, it walks
+parent directories until it finds one. This way, you can set the page width for
+an entire collection of files with a single options file. Typically, you have an
+`analysis_options.yaml` file in the root directory of your pub package and it
+applies to everything in that package.
 
 If no `analysis_options.yaml` is found, then `dart format` defaults to 80
 columns.
 
-You can override this on a per-file basis by adding a comment like this to the
-top of a file:
+You can also configure the page within a file using a special marker comment
+that looks like this:
 
 ```dart
 // dart format width=123
 ```
 
 This comment must appear before any code in the file and must match that format
-exactly. The width set by the comment overrides the width set by any surrounding
-`analysis_options.yaml` file.
+exactly. The width applies to the entire file and overrides the width set by any
+surrounding `analysis_options.yaml` file.
 
 This feature is mainly for code generators that generate and immediately format
 code but don't know about any surrounding `analysis_options.yaml` that might be
@@ -118,7 +118,7 @@ before formatting, it ensures that the code generator's behavior matches the
 behavior of `dart format`.
 
 End users should mostly use `analysis_options.yaml` for configuring their
-preferred page width (or do nothing and use the default page width of 80).
+preferred page width, or do nothing and use the default page width of 80.
 
 ## Why can't I configure it in other ways?
 
@@ -152,9 +152,9 @@ than almost all Dart code in the world today.
 
 The way users write Dart code has changed significantly in those years. In
 particular, Flutter uses Dart as sort of a UI markup language, leading to large
-deeply nested declarative expressions. The formatter's original style was
-optimizing for the kind of imperative code that was more common in Dart's early
-history, but doesn't work as well for deep tree-like expressions.
+deeply nested declarative expressions. The formatter's original style optimized
+for the kind of imperative code that was more common in Dart's early history,
+but doesn't scale as well to deep tree-like expressions.
 
 When support for trailing commas was later added to Dart, it wasn't clear how
 they should be formatted. Up to that point, the formatter always placed the
@@ -200,8 +200,6 @@ them to do so. At some point in the future, we'll remove support for the old
 style completely and all code will be formatted using the tall style, regardless
 of language version.
 
-https://github.com/dart-lang/dart_style/issues/1253
-
 [tall]: https://github.com/dart-lang/dart_style/issues/1253
 [dart language version]: https://dart.dev/guides/language/evolution#language-versioning
 
@@ -210,37 +208,29 @@ https://github.com/dart-lang/dart_style/issues/1253
 You can rely on the formatter to not break your code or change its semantics. If
 it does do so, this is a critical bug and we'll fix it quickly. The formatter
 also has internal sanity checks to validate that its output doesn't corrupt the
-code.
-
-The formatter is used every day inside and outside of Google on millions of
-lines of Dart code. Most users have their IDE set to format every time they save
-a file, so the formatter is likely executed millions of times a day.
+code. The formatter is used every day inside and outside of Google on millions
+of lines of Dart code. Most users have their IDE set to format every time they
+save a file, so the formatter is likely executed millions of times a day.
 
 This means both that it is very heavily vetted and also that it doesn't change
-very often. We don't want to cause unnecessary churn to all of that code without
-good reason.
-
-The rules the formatter uses to determine the "best" way to split a line may
-change over time, mostly in complex cases. We don't promise that code produced
-by the formatter today will be identical to the same code run through a later
-version of the formatter. We do hope that you'll like the output of the later
-version more.
+very often. The rules the formatter uses to determine the "best" way to split a
+line may change over time, mostly in complex cases. We don't promise that code
+produced by the formatter today will be identical to the same code run through a
+later version of the formatter. We do hope that you'll like the output of the
+later version more.
 
 Since we are in the middle of transitioning to a new style, there will likely be
 more style rule changes for a while as we get feedback from users. But the new
-style has been heavily tested internally and externally, so we expect it to be
+style has been heavily tested internally and externally, so we expect it to
 settle down fairly quickly.
-
-In general, we try to keep the formatting style stable to minimize churn.
 
 ## How does it work?
 
-I wrote a long article about how the formatter is implemented [here][how].
+I wrote a long article about how the formatter is implemented [here][how]. The
+new ["tall" style][tall] implementation is architecturally different in some
+ways but that article should still give you the general flavor of how it works.
 
 [how]: http://journal.stuffwithstuff.com/2015/09/08/the-hardest-program-ive-ever-written/
-
-The new ["tall" style][tall] implementation is architecturally different in some
-ways but that article should still give you the general flavor of how it works.
 
 ## How do I tell the formatter to ignore a region of code?
 
@@ -320,12 +310,12 @@ argParser.addAll([
 ]);
 ```
 
-Deciding which argument lists should be formatted in this style is one of the
-most subtle corners of the formatter's heuristics. Sometimes you run into code
-that seems like it really should use one style but the formatter picks the
-other. Often, you can get it back onto a happy path by reorganizing your code a
-bit. Perhaps hoist one of the arguments out to a separate local variable or
-break a long string literal in half.
+Deciding which arguments should get this block formatting is one of the most
+subtle corners of the formatter's heuristics. Sometimes you run into code that
+seems like it really should use one style but the formatter picks the other.
+Often, you can get it back onto a happy path by reorganizing your code a bit.
+Perhaps hoist one of the arguments out to a separate local variable or break a
+long string literal in half.
 
 If that doesn't help, file an issue with the code in question and it may be
 possible to tweak the rules. Otherwise, accept that the formatter is doing the
@@ -426,9 +416,9 @@ your code. This makes it more reliable to run the formatter automatically in
 things like presubmit scripts where a human does not vet the output.
 
 With the tall style, we have *slightly* loosened that. It adds and removes
-trailing commas. It sometimes moves comments before or after commas. Commas and
-comments aren't *whitespace*, but they aren't *semantic* either. The code means
-exactly the same either way.
+trailing commas. It sometimes moves comments before or after commas. Trailing
+commas and comments aren't *whitespace*, but they aren't *semantic* either. The
+code means exactly the same regardless of what you do with them.
 
 If we're willing to make those kinds of changes, why not other ones? There are
 two main reasons why:
@@ -438,10 +428,10 @@ formatter periodically while making a series of code changes, the formatter
 should never leave detritus in the code that indicates *when* you happened to
 format it. Some examples:
 
-[reversible]: https://github.com/dart-lang/dart_style/wiki/Reversibility-principle)
+[reversible]: https://github.com/dart-lang/dart_style/wiki/Reversibility-principle
 
 * If we add curlies to the body of an `if` that doesn't fit on one line, do we
-  *remove* them if later it *does* fit? What if the user prefers using curly
+  *remove* them when later it *does* fit? What if the user prefers using curly
   braces on all `if`s? If we don't remove them, then it means the formatter's
   behavior isn't reversible. Say you make an `if` condition longer and format,
   it may add curlies. Then you change it back to the original shorter condition.
@@ -469,8 +459,8 @@ often run every single time you save a file. Users usually save *after* they've
 validated that the code is what they expect. They don't tend to read it again
 after saving.
 
-To that end, the formatter still has a fairly restricted charter for the kinds
-of changes it makes. For more aggressive automated changes, try [`dart
+Thus, the formatter still has a fairly restricted charter for the kinds of
+changes it makes. For more aggressive automated changes, you want [`dart
 fix`][dart fix].
 
 [dart fix]: https://dart.dev/tools/dart-fix
