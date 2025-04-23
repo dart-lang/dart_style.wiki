@@ -71,137 +71,11 @@ hoisting an expression up to a local variable or taking a big function
 expression out and making it a named function is all that's needed to get back to
 a happy place.
 
-## How do I configure the page width?
+## How do I configure it?
 
-Line wrapping is one of the most important and most challenging things the
-formatter does. By default, it will try to keep every line of code 80 characters
-long or shorter. We've found this to be a good width that uses screen space
-well, plays nice with side-by-side diff tools, and avoids long and difficult to
-read lines.
+See here: [Configuration][]
 
-However, some users strongly prefer different page widths. You can configure
-this using an [`analysis_options.yaml` file][analysis options]. In that file,
-add a top-level section like:
-
-```yaml
-formatter:
-  page_width: 123
-```
-
-[analysis options]: https://dart.dev/tools/analysis
-
-When you run `dart format`, it looks for an `analysis_options.yaml` file in the
-directory where each formatted file is found. If not found there, it walks
-parent directories until it finds one. This way, you can set the page width for
-an entire collection of files with a single options file. Typically, you have an
-`analysis_options.yaml` file in the root directory of your pub package and it
-applies to everything in that package.
-
-If no `analysis_options.yaml` is found, then `dart format` defaults to 80
-columns.
-
-You can also configure the page within a file using a special marker comment
-that looks like this:
-
-```dart
-// dart format width=123
-```
-
-This comment must appear before any code in the file and must match that format
-exactly. The width applies to the entire file and overrides the width set by any
-surrounding `analysis_options.yaml` file.
-
-This feature is mainly for code generators that generate and immediately format
-code but don't know about any surrounding `analysis_options.yaml` that might be
-configuring the page width. By inserting this comment in the generated code
-before formatting, it ensures that the code generator's behavior matches the
-behavior of `dart format`.
-
-End users should mostly use `analysis_options.yaml` for configuring their
-preferred page width, or do nothing and use the default page width of 80.
-
-## Why can't I configure it in other ways?
-
-The formatter supports very few tweakable settings, by design. If you look up at
-the list of priorities above, you'll see configurability goes directly against
-the first two priorities, and halfway against the third (you have to think about
-it, but not apply it).
-
-This may be surprising, but the goal of `dart format` is not to automatically
-make your code look the way *you like*. It's to make everyone's Dart code look
-*the same*. The primary goal of `dart format` is to improve the quality of the
-Dart ecosystem. That transitively improves the lives of each Dart developer as
-well—you get more code to reuse, more consistent code, it's easier to read and
-contribute to each other's code, etc.
-
-But it does that at the expense of individual preference. It requires you to buy
-in to the idea that a consistent ecosystem is more valuable than anyone's
-individual formatting preferences. Or, another way to say that is that no one's
-individual formatting style is measurably better *enough* than what `dart
-format` produces to compensate for the costs of inconsistency and having to
-argue over what your team's house style should be.
-
-If you don't buy that, that's OK. It just means `dart format` probably isn't the
-right tool for you.
-
-## If it's not configurable, why are there two styles?
-
-For over a decade, the formatter supported one single opinioned style. That
-style was older than Flutter, older than many Dart language features, and older
-than almost all Dart code in the world today.
-
-The way users write Dart code has changed significantly in those years. In
-particular, Flutter uses Dart as sort of a UI markup language, leading to large
-deeply nested declarative expressions. The formatter's original style optimized
-for the kind of imperative code that was more common in Dart's early history,
-but doesn't scale as well to deep tree-like expressions.
-
-When support for trailing commas was later added to Dart, it wasn't clear how
-they should be formatted. Up to that point, the formatter always placed the
-closing `)` of an argument list right after the last argument. It's silly to do
-that if there's a trailing comma stuck in there, so the hacky compromise we
-added at the time was that if you write a trailing comma, you get a different
-formatting style:
-
-```dart
-// Without trailing comma:
-someFunction(longArgument,
-    anotherArgument);
-
-// With trailing comma:
-someFunction(
-  longArgument,
-  anotherArgument,
-);
-```
-
-This hack undermined the formatter's main goal of getting users out of the
-business of making tiny meaningless formatting choices. But it did let us
-observe which style users preferred in the wild. Over time (and with surveys and
-analysis of huge corpora of Dart to back it up), it became clear that most users
-prefer the latter style.
-
-So we rewrote the formatter internally to support two styles, the original
-"short" style, and a new ["tall" style][tall] that always formats like the
-latter argument list and adds and removes trailing commas on your behalf.
-
-As of 2024, we are in the process of migrating the ecosystem over to that new
-style. We use the [Dart language version][] of the code being formatted to
-determine which style you get. Code at Dart 3.6 or earlier continues to be
-formatted using the old style so that users don't see their code formatting
-spontaneously change under them. Code at Dart 3.7 or later gets the new style.
-When you update your pubspec's SDK constraint to `>=3.7` or later, you are also
-opting in to the new style.
-
-The goal is *not* to support both styles indefinitely. We still want a single
-ecosystem with a single consistent style. We are supporting both for some amount
-of time to ease the transition and let users migrate when it's a good time for
-them to do so. At some point in the future, we'll remove support for the old
-style completely and all code will be formatted using the tall style, regardless
-of language version.
-
-[tall]: https://github.com/dart-lang/dart_style/issues/1253
-[dart language version]: https://dart.dev/guides/language/evolution#language-versioning
+[configuration]: https://github.com/dart-lang/dart_style/wiki/Configuration
 
 ## How stable is it?
 
@@ -231,38 +105,6 @@ new ["tall" style][tall] implementation is architecturally different in some
 ways but that article should still give you the general flavor of how it works.
 
 [how]: http://journal.stuffwithstuff.com/2015/09/08/the-hardest-program-ive-ever-written/
-
-## How do I tell the formatter to ignore a region of code?
-
-If your code is using the tall style, you can opt a region of code out of
-automated formatting by surrounding it in a pair of special marker comments:
-
-```dart
-main() {
-  this.isFormatted();
-
-  // dart format off
-  no   +   formatting
-    +
-      here;
-  // dart format on
-
-  formatting.isBackOnHere();
-}
-```
-
-The comments must be exactly `// dart format off` and `// dart format on`. A
-file may have multiple regions, but they can't overlap or nest. If you want to
-opt the rest of a file out, you can use a single `// dart format off` comment
-without a closing one at the end.
-
-Disabling formatting can be useful for highly structured data where a custom
-layout can help a reader understand the data, like large lists of numbers. But,
-in general, we recommend you use this feature sparingly. When you opt code out
-of automated formatting, you are opting back *in* to all of the headaches that
-manual formatting entails: arguing with teammates about style, needing to
-manually reformat it after applying automated refactoring, reduced readability
-for users who expect a different style, etc.
 
 ## Why are function and collection literals inside argument lists formatted weird?
 
@@ -406,7 +248,7 @@ preserve all of the newlines in it.
 If that's not sufficient (and you are using the tall style), you can [opt the
 collection out of automated formatting][region] and format it yourself.
 
-[region]: #how-do-i-tell-the-formatter-to-ignore-a-region-of-code
+[region]: https://github.com/dart-lang/dart_style/wiki/Configuration#disabling-formatting
 
 ## Why doesn't the formatter make other style changes?
 
