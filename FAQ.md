@@ -73,7 +73,7 @@ a happy place.
 
 ## How do I configure it?
 
-See here: [Configuration][]
+See here: [Configuration][].
 
 [configuration]: https://github.com/dart-lang/dart_style/wiki/Configuration
 
