@@ -101,7 +101,7 @@ settle down fairly quickly.
 ## How does it work?
 
 I wrote a long article about how the formatter is implemented [here][how]. The
-new ["tall" style][tall] implementation is architecturally different in some
+new "tall" style implementation is architecturally different in some
 ways but that article should still give you the general flavor of how it works.
 
 [how]: http://journal.stuffwithstuff.com/2015/09/08/the-hardest-program-ive-ever-written/
