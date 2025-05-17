@@ -95,7 +95,7 @@ When a version of the formatter is rolled into the Dart SDK, we should also publ
 1.  From a local clone of dart_style on the `main` branch, run:
 
     ```sh
-    $ dart run grinder bump
+    $ dart run grinder ship
     ```
 
     That runs the tests and some other sanity checks to make sure the release looks good. It then updates the version number in the pubspec to remove the `-wip` part.
