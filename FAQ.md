@@ -250,6 +250,90 @@ collection out of automated formatting][region] and format it yourself.
 
 [region]: https://github.com/dart-lang/dart_style/wiki/Configuration#disabling-formatting
 
+## Why are nested conditional expressions flattened?
+
+If you have a series of nested conditional expressions where the else branch of
+each one is another conditional expression like this:
+
+```dart
+c1 ? t1 : c2 ? t2 : c3 ? t3 : c4 ? t4 : e;
+```
+
+Then the natural way to format that reflects the expression nesting like so:
+
+```dart
+c1
+    ? t1
+    : c2
+        ? t2
+        : c3
+            ? t3
+            : c4
+                ? t4
+                : e;
+```
+
+Instead, what the formatter gives you is:
+
+```dart
+c1
+    ? t1
+    : c2
+    ? t2
+    : c3
+    ? t3
+    : c4
+    ? t4
+    : e;
+```
+
+There are three reasons for this:
+
+1.  **It doesn't waste as much space.** It's not very common but sometimes users
+    do write very long chains of conditionals like this. When they do, if we
+    increase the indentation at each jump, you quickly get a lot of indentation
+    and run out of room for code. Flattening the indentation avoids that and
+    leaves more room for code.
+
+2.  **It's consistent with if statements.** A conditional is an expression form
+    of an if statement. When you have a chain of if statements where each else
+    statement is another if, the idiomatic way to write them is also flattened
+    like so:
+
+    ```dart
+    if (c1) {
+      t1;
+    } else if (c2) {
+      t2;
+    } else if (c3) {
+      t3;
+    } else if (c4) {
+      t4;
+    } else {
+      e;
+    }
+    ```
+
+    The way conditional expressions are indented is consistent with how those if
+    statement chains are written and indented.
+
+3.  **It's faster to format.** In general, we try to avoid making style
+    concessions for performance. We want the formatter to produce the most
+    beautiful output it can and we put a *lot* of time into figuring out how to
+    do that while still being fast.
+
+    But sometimes we do end up tweaking the formatting style to avoid cases
+    where the performance can go pathologically exponential. Long conditional
+    expression chains were an example of that. If you have a very long chain of
+    conditionals and the formatter is allowed to decide *for each one* whether
+    or not to split it, it quickly ends up in a situation where it starts
+    exploring the entire `(2^n)` set of possible combinations of splits.
+
+    To avoid that, we treat an entire series of conditional chains as one single
+    long unit, exactly the way it handles a series of binary expressions like `a
+    + b + c + d + e + f + g`. Then it either splits at *all* of the `?` and `:`
+    or none of them. The `O(2^n)` performance becomes `O(1)`.
+
 ## Why doesn't the formatter make other style changes?
 
 Initially, the formatter had a simple, restricted charter: rewrite *only the
