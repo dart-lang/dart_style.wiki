@@ -330,8 +330,8 @@ There are three reasons for this:
     exploring the entire `(2^n)` set of possible combinations of splits.
 
     To avoid that, we treat an entire series of conditional chains as one single
-    long unit, exactly the way it handles a series of binary expressions like `a
-    + b + c + d + e + f + g`. Then it either splits at *all* of the `?` and `:`
+    long unit, exactly the way it handles a series of binary expressions like
+    `a + b + c + d + e + f + g`. Then it either splits at *all* of the `?` and `:`
     or none of them. The `O(2^n)` performance becomes `O(1)`.
 
 ## Why doesn't the formatter make other style changes?
