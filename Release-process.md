@@ -45,10 +45,12 @@ When we have a commit of the formatter that we are ready to ship, the first step
 3. Re-format the SDK with the new style changes. In the root of the SDK, run:
 
     ```sh
-    $ dart format .`.
+    $ dart format benchmarks pkg runtime samples sdk tests tools utils`.
     ```
 
-    This ensures that the SDK stays on the current style. Also, once the dart_style roll lands in the repo, users developing against the SDK will have the new style changes, but the pre-built SDK used for the presubmit checks will be out of sync for a couple of days. Having the code already reformatted to the new style will enable that presubmit to gracefully degrade because it will see the developer's code matches what's already been committed and doesn't represent a new style violation.
+    (This list of folders covers all of the SDK's Dart files while excluding built files and files that are brought in through DEPS.)
+
+    Re-formatting the SDK on a roll ensures that the SDK stays on the current style. Also, once the dart_style roll lands in the repo, users developing against the SDK will have the latest formatter, but the pre-built SDK used for the presubmit checks will be out of sync for a couple of days. Having the code already reformatted to the new style will enable that presubmit to gracefully degrade because it will see the developer's code matches what's already been committed and doesn't represent a new style violation.
 
 4.  Upload that change and send it out for review (rnystrom@, kallentu@, nbosch@, athom@, or anyone on Dart eng-prod can review it).
 
