@@ -45,7 +45,7 @@ When we have a commit of the formatter that we are ready to ship, the first step
 3. Re-format the SDK with the new style changes. In the root of the SDK, run:
 
     ```sh
-    $ dart format benchmarks pkg runtime samples sdk tests tools utils`.
+    $ dart format benchmarks pkg runtime samples sdk tests tools utils
     ```
 
     (This list of folders covers all of the SDK's Dart files while excluding built files and files that are brought in through DEPS.)
