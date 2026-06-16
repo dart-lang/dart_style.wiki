@@ -10,7 +10,7 @@ Shipping a new version of the formatter means both rolling it into the Dart SDK 
 
 [pub.dev]: https://pub.dev/
 
-### Support the latest language version
+## Support the latest language version
 
 When a new Dart SDK is about to ship, it means the highest supported language version is about to increase. The formatter shipped with that SDK obviously needs to support that language version.
 
@@ -20,7 +20,7 @@ When a new Dart SDK is about to ship, it means the highest supported language ve
 
 3.  Make sure that the lower bound of dart_style's dependency on analyzer is high enough to ensure that it picks a version of analyzer that supports the new language. In practice, this usually means bumping the dependency to require the latest analyzer version.
 
-### Roll dart_style into the Dart SDK
+## Roll dart_style into the Dart SDK
 
 Once a package is published to pub, it's very hard to unpublish it. We want to make sure it doesn't have any regressions or unanticipated style changes. We validate that by testing inside Google before publishing on pub. The Dart SDK is automatically rolled into Google's monorepo on a frequent basis, so by rolling a commit of dart_style into the SDK, we get internal testing on a very large corpus of Dart code.
 
@@ -48,6 +48,8 @@ When we have a commit of the formatter that we are ready to ship, the first step
     $ dart format .`.
     ```
 
+    This ensures that the SDK stays on the current style. Also, once the dart_style roll lands in the repo, users developing against the SDK will have the new style changes, but the pre-built SDK used for the presubmit checks will be out of sync for a couple of days. Having the code already reformatted to the new style will enable that presubmit to gracefully degrade because it will see the developer's code matches what's already been committed and doesn't represent a new style violation.
+
 4.  Upload that change and send it out for review (rnystrom@, kallentu@, nbosch@, athom@, or anyone on Dart eng-prod can review it).
 
     If the formatter change includes support for some new language feature, this may cause CFE golden file tests to fail on the trybots. That's because those tests run the formatter if it succeeds or fall back to using the unformatted output if it fails. CFE folks often commit tests for new language features before the formatter supports them, so those golden files will be unformatted. When rolling a new formatter in, those tests can now be successfully formatted, so the (now formatted) expected output doesn't match the (unformatted) golden file.
@@ -56,11 +58,27 @@ When we have a commit of the formatter that we are ready to ship, the first step
 
 5.  Once you get approval and the bots are green, land the change.
 
-Wait a few days for the SDK to get rolled into Google's monorepo and see if there are any problems. If so, fix them. Otherwise, this commit is now ready to be published...
+Wait a few days for the SDK to get rolled into Google's monorepo and see if there are any problems. If so, fix them. Otherwise continue...
 
-### Publish a new version of dart_style
+## Update the pre-built SDK to include the new formatter
 
-When a version of the formatter is rolled into the Dart SDK, we should also publish it. That way, there is always a version of the dart_style library available for tools like code generators that matches the formatting behavior of `dart format`.
+The Dart SDK includes a number of presubmit checks, including one that verifies any changed code is properly formatted. That check uses a pre-built version of the Dart SDK that needs to be updated so that the presubmit isn't demanding an out of date style.
+
+1.  Wait a couple of days for a new [dev channel build](https://dart.dev/get-dart/archive#dev-channel) of the SDK to be created.
+
+2.  In the DEPS file, find the `"sdk_tag"` key. Update its value to `version:` followed by the version from the previous step. For example:
+
+    ```json
+      "sdk_tag": "version:3.13.0-190.0.dev",
+    ```
+
+3.  Send that change out for review.
+
+Once this lands, the style produced by `dart format` in the SDK and the style validated by the presubmit check are back in sync with each other.
+
+## Publish a new version of dart_style
+
+When a version of the formatter is rolled into the Dart SDK, we should also publish it. That way, there is always a version of the dart_style library available for tools like code generators that matches the formatting behavior of `dart format`. Once we know a version of dart_style has successfully rolled into the Dart SDK repo, Flutter, and google3, it's ready to be published:
 
 1.  From a local clone of dart_style on the `main` branch, run:
 
