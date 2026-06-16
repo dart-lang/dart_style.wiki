@@ -42,10 +42,13 @@ When we have a commit of the formatter that we are ready to ship, the first step
 
 2.  If there are user-visible changes, update [the SDK's `CHANGELOG`](https://github.com/dart-lang/sdk/blob/main/CHANGELOG.md) with those changes. You can mostly just copy the relevant entries from dart_style's `CHANGELOG` over and condense them.
 
-3. Re-format the SDK with the new style changes. In the root of the SDK, run:
+3.  Re-format the SDK with the new style changes. In the root of the SDK, run:
 
     ```sh
-    $ dart format benchmarks pkg runtime samples sdk tests tools utils
+    $ dart format benchmarks pkg runtime samples sdk 
+    $ dart format tests/corelib tests/dartdevc tests/ffi tests/hot_reload
+    $ dart format tests/language tests/lib tests/modular tests/standalone
+    $ dart format tests/web tools utils
     ```
 
     (This list of folders covers all of the SDK's Dart files while excluding built files and files that are brought in through DEPS.)
