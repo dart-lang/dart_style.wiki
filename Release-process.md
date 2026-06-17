@@ -26,7 +26,7 @@ Once a package is published to pub, it's very hard to unpublish it. We want to m
 
 When we have a commit of the formatter that we are ready to ship, the first step is rolling it into the Dart SDK:
 
-1.  In the [Dart SDK repo](https://github.com/dart-lang/sdk), update the `"dart_style_rev"` line in the [`DEPS`](https://github.com/dart-lang/sdk/blob/main/DEPS) file to point to the new commit hash.
+1.  In the [Dart SDK repo](https://github.com/dart-lang/sdk), update the `"dart_style_rev"` line in the [`DEPS`](https://github.com/dart-lang/sdk/blob/main/DEPS) file to point to the new commit hash. Then from the root directory of the SDK:
 
 2.  Re-build the SDK:
 
@@ -42,16 +42,11 @@ When we have a commit of the formatter that we are ready to ship, the first step
 
 2.  If there are user-visible changes, update [the SDK's `CHANGELOG`](https://github.com/dart-lang/sdk/blob/main/CHANGELOG.md) with those changes. You can mostly just copy the relevant entries from dart_style's `CHANGELOG` over and condense them.
 
-3.  Re-format the SDK with the new style changes. In the root of the SDK, run:
+3.  Re-format the SDK with the new style changes. Run:
 
     ```sh
-    $ dart format benchmarks pkg runtime samples sdk 
-    $ dart format tests/corelib tests/dartdevc tests/ffi tests/hot_reload
-    $ dart format tests/language tests/lib tests/modular tests/standalone
-    $ dart format tests/web tools utils
+    $ dart tools/format_sdk.dart
     ```
-
-    (This list of folders covers all of the SDK's Dart files while excluding built files and files that are brought in through DEPS.)
 
     Re-formatting the SDK on a roll ensures that the SDK stays on the current style. Also, once the dart_style roll lands in the repo, users developing against the SDK will have the latest formatter, but the pre-built SDK used for the presubmit checks will be out of sync for a couple of days. Having the code already reformatted to the new style will enable that presubmit to gracefully degrade because it will see the developer's code matches what's already been committed and doesn't represent a new style violation.
 
