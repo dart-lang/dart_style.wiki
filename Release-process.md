@@ -64,7 +64,19 @@ Wait a few days for the SDK to get rolled into Google's monorepo and see if ther
 
 The Dart SDK includes a number of presubmit checks, including one that verifies any changed code is properly formatted. That check uses a pre-built version of the Dart SDK that needs to be updated so that the presubmit isn't demanding an out of date style.
 
-1.  Wait a couple of days for a new [dev channel build](https://dart.dev/get-dart/archive#dev-channel) of the SDK to be created.
+1.  Wait a couple of days for a new [dev channel build](https://dart.dev/get-dart/archive#dev-channel) of the SDK to be published. To see if a dev build is available, from the Dart SDK repo, run:
+
+    ```sh
+    $ dart tools/find_release.dart --channel=dev --commit=<sha>
+    ```
+
+    Where `<sha>` is the commit in the Dart SDK that rolls in the new dart_style version. If a dev build containing that commit exists, the script will print:
+
+    ```
+    Lowest Dart release: <version>
+    ```
+
+    Where `<version>` is the version you will update the pre-built SDK to. Otherwise, if no dev build has gone out yet, it will print "No Dart releases found that were newer than ...". In that case, you have to wait and try again after a day or two.
 
 2.  In the DEPS file, find the `"sdk_tag"` key. Update its value to `version:` followed by the version from the previous step. For example:
 
