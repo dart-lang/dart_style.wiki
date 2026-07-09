@@ -12,7 +12,7 @@ Shipping a new version of the formatter means both rolling it into the Dart SDK 
 
 ## Support the latest language version
 
-When a new Dart SDK is about to ship, it means the highest supported language version is about to increase. The formatter shipped with that SDK obviously needs to support that language version.
+When a new Dart SDK is about to ship, it means the highest supported language version is about to increase. The formatter that ships with that SDK obviously needs to support that language version.
 
 1.  In `lib/src/dart_formatter.dart`, increment `latestLanguageVersion` to the upcoming Dart language version.
 
@@ -26,7 +26,7 @@ Once a package is published to pub, it's very hard to unpublish it. We want to m
 
 When we have a commit of the formatter that we are ready to ship, the first step is rolling it into the Dart SDK:
 
-1.  In the [Dart SDK repo](https://github.com/dart-lang/sdk), update the `"dart_style_rev"` line in the [`DEPS`](https://github.com/dart-lang/sdk/blob/main/DEPS) file to point to the new commit hash. Then from the root directory of the SDK:
+1.  In the [Dart SDK repo](https://github.com/dart-lang/sdk), update the `"dart_style_rev"` line in the [`DEPS`](https://github.com/dart-lang/sdk/blob/main/DEPS) file to point to the hash of the dart_style commit being rolled in. This is usually the last commit on the `main` branch. Then from the root directory of the SDK:
 
 2.  Re-build the SDK:
 
@@ -40,9 +40,9 @@ When we have a commit of the formatter that we are ready to ship, the first step
     $ python3 tools/test.py -m release dart_style
     ```
 
-2.  If there are user-visible changes, update [the SDK's `CHANGELOG`](https://github.com/dart-lang/sdk/blob/main/CHANGELOG.md) with those changes. You can mostly just copy the relevant entries from dart_style's `CHANGELOG` over and condense them.
+4.  If there are user-visible changes, update [the SDK's `CHANGELOG`](https://github.com/dart-lang/sdk/blob/main/CHANGELOG.md) with those changes. You can mostly just copy the relevant entries from dart_style's `CHANGELOG` over and condense them.
 
-3.  Re-format the SDK with the new style changes. Run:
+5.  Re-format the SDK with the new style changes. Run:
 
     ```sh
     $ dart tools/format_sdk.dart
@@ -50,7 +50,7 @@ When we have a commit of the formatter that we are ready to ship, the first step
 
     Re-formatting the SDK on a roll ensures that the SDK stays on the current style. Also, once the dart_style roll lands in the repo, users developing against the SDK will have the latest formatter, but the pre-built SDK used for the presubmit checks will be out of sync for a couple of days. Having the code already reformatted to the new style will enable that presubmit to gracefully degrade because it will see the developer's code matches what's already been committed and doesn't represent a new style violation.
 
-4.  Upload that change and send it out for review (rnystrom@, kallentu@, nbosch@, athom@, or anyone on Dart eng-prod can review it).
+6.  Upload that change and send it out for review (rnystrom@, kallentu@, nbosch@, athom@, or anyone on Dart eng-prod can review it).
 
     If the formatter change includes support for some new language feature, this may cause CFE golden file tests to fail on the trybots. That's because those tests run the formatter if it succeeds or fall back to using the unformatted output if it fails. CFE folks often commit tests for new language features before the formatter supports them, so those golden files will be unformatted. When rolling a new formatter in, those tests can now be successfully formatted, so the (now formatted) expected output doesn't match the (unformatted) golden file.
 
@@ -95,15 +95,15 @@ When a version of the formatter is rolled into the Dart SDK, we should also publ
 1.  From a local clone of dart_style on the `main` branch, run:
 
     ```sh
-    $ dart run grinder ship
+    $ dart tool/ship.dart
     ```
 
     That runs the tests and some other sanity checks to make sure the release looks good. It then updates the version number in the pubspec to remove the `-wip` part.
 
-2.  Assuming everything passes and looks good, create and upload a new branch with the changes and send out a PR for review (@munificent, @kallentu, or @natebosch). At this point, the changes should literally just be tweaking the version number in two places. You may also want to clean up the `CHANGELOG` a bit.
+2.  If it prints "Ready to ship!", create and upload a new branch with the changes and send out a PR for review (@munificent, @kallentu, or @natebosch). At this point, the changes should literally just be tweaking the version number in a couple of places. You may also want to clean up the `CHANGELOG` a bit.
 
-3.  Once the PR is approved, squash and merge it to `main`. A GitHub action will leave a comment on the PR telling you how to publish a version. That comment will contain the new version number. Click that number to open a page to create a new GitHub release for the version.
+3.  Once the PR is approved, squash and merge it to `main`. We have automation that takes a commit and publishes it once you create a release. On the page for the now-merged PR, click the "Checks" tab. On the left, there should be a "Publish" action. Click that and under "publish / validate summary", you should see a version number under "Publish tag". Click that number to open a page to create a new GitHub release for the version.
 
-4.  Copy the relevant entries from the `CHANGELOG` into the release notes and then click "Publish release". That creates a new GitHub release for the version which in turn kicks off another Github action that automatically publishes that version to [pub.dev][].
+4.  The release notes field should be pre-populated with the relevant CHANGELOG entry, but you may need to add some line breaks or tweak it. Once that looks good, click "Publish release". That creates a new GitHub release for the version which in turn kicks off another Github action that automatically publishes that version to [pub.dev][].
 
 5.  Go to [pub.dev][], search for "dart_style" and bask in the glory of having shipped a new version to the world.
