@@ -41,7 +41,7 @@ When you land a change on `main`, make sure that you update the pubspec's versio
 Don't update the version number manually. The version is stored in the `pubspec.yaml` file and also internally in the dart_style codebase to support printing the version when a user runs `dart format --version`. Instead, to bump the version number by running:
 
 ```sh
-@ dart tool/bump_version.dart <component>
+$ dart tool/bump_version.dart <component>
 ```
 
 Where `<component>` is `patch`, `minor`, or `major`, depending on which component you want to increment.
