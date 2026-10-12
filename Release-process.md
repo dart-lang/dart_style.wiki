@@ -14,7 +14,7 @@ Shipping a new version of the formatter means both rolling it into the Dart SDK 
 
 When a new Dart SDK is about to ship, it means the highest supported language version is about to increase. The formatter that ships with that SDK obviously needs to support that language version.
 
-1.  In `lib/src/dart_formatter.dart`, increment `latestLanguageVersion` to the upcoming Dart language version.
+1.  In `lib/src/dart_version_history.dart`, increment `_highest3xMinorVersion` to the upcoming Dart language version. (If a major version of Dart is coming out, you'll obviously need to make more significant changes. Sorting those out is left as an exercise for the reader.)
 
 2.  If there are any language changes in that version, ensure that the formatter supports them and has tests.
 
